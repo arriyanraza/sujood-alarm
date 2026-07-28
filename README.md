@@ -16,6 +16,12 @@ tools/          icon generator, flow check
 
 No build step, no dependencies.
 
+## Live
+
+**https://arriyanraza.github.io/sujood-alarm/**
+
+Hosted on GitHub Pages from `main`. Pushing to `main` redeploys in about a minute.
+
 ## Run it locally
 
 ```sh
@@ -27,16 +33,22 @@ open http://localhost:8000
 
 ## Put it on a phone
 
-The camera and "Add to Home Screen" both require **HTTPS** — `file://` and plain
-`http://` will not work on an iPhone. Deploy the folder anywhere static:
+On the phone, open **https://arriyanraza.github.io/sujood-alarm/** in **Safari** →
+Share → **Add to Home Screen**. Launch it from the home-screen icon, not from Safari —
+that's what gives you the full-screen, no-browser-chrome look.
+
+It has to be the HTTPS URL: the camera and "Add to Home Screen" both refuse to work
+over `file://` or plain `http://`, so a `localhost` address won't do from another device.
+
+### Shipping a change
 
 ```sh
-npx vercel --prod        # or: npx netlify deploy --prod --dir .
+git add -A && git commit -m "..." && git push
 ```
 
-Then on the phone: open the URL in **Safari** → Share → **Add to Home Screen**.
-Launch it from the home-screen icon, not from Safari — that's what gives you the
-full-screen, no-browser-chrome look.
+Pages rebuilds in about a minute. App code (HTML/CSS/JS) is served network-first by the
+service worker, so a reload picks up the new build; if something looks stale, delete the
+home-screen icon and re-add it.
 
 ## Running the demo
 
