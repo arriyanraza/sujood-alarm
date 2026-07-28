@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Sujood</title>
+<meta name="description" content="The salah alarm that doesn't stop until you pray.">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sujood">
+<meta name="theme-color" content="#14100F">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- The arch from the Sujood mark, reused as the home hero frame and as the
+     check-in viewfinder: you frame your janamaz inside the app's own arch. -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="archClip" clipPathUnits="objectBoundingBox">
+      <path d="M0 0.2368 L0 0.9145 Q0 1 0.13 1 L0.87 1 Q1 1 1 0.9145 L1 0.2368 Q1 0.1776 0.921 0.1493 L0.579 0.0282 Q0.5 0 0.421 0.0282 L0.079 0.1493 Q0 0.1776 0 0.2368 Z"/>
+    </clipPath>
+  </defs>
+</svg>
+
+<main id="app">
+
+  <!-- ══ S0 · Home ══ -->
+  <section class="screen screen--light" id="s-home" data-screen="home">
+    <header class="lockup"><img class="lockup__mark" src="assets/logo.png" alt="" width="256" height="256"><span class="lockup__word">Sujood</span></header>
+    <div class="stage stage--home">
+      <p class="eyebrow" id="home-date">Monday · Jul 27</p>
+      <div class="arch-card">
+        <div class="arch-card__fill"></div>
+        <div class="arch-card__body">
+          <p class="arch-card__label">Next</p>
+          <p class="ar ar--card" id="home-ar">المغرب</p>
+          <p class="arch-card__name" id="home-en">Maghrib</p>
+          <p class="arch-card__time" id="home-time">8:50 PM</p>
+        </div>
+      </div>
+      <p class="home-until">in <span id="home-until">3:41:12</span></p>
+      <ul class="times" id="home-times"></ul>
+    </div>
+    <footer class="actions actions--home">
+      <p class="hint">Hold the logo for demo controls</p>
+    </footer>
+  </section>
+
+  <!-- ══ S1 · Ringing ══ -->
+  <section class="screen screen--dark" id="s-ring" data-screen="ring">
+    <header class="lockup lockup--dim"><img class="lockup__mark" src="assets/logo.png" alt="" width="256" height="256"><span class="lockup__word">Sujood</span></header>
+    <div class="stage">
+      <div class="bloom" aria-hidden="true"></div>
+      <div class="nameblock">
+        <p class="ar ar--hero" id="ring-ar">الفجر</p>
+        <p class="en" id="ring-en">Fajr</p>
+        <p class="sub" id="ring-sub" hidden>Head to the masjid</p>
+      </div>
+    </div>
+    <footer class="actions">
+      <button class="respond" id="ring-respond" type="button">Tap to respond</button>
+    </footer>
+  </section>
+
+  <!-- ══ S2 · Ready check ══ -->
+  <section class="screen screen--dark" id="s-ready" data-screen="ready">
+    <header class="lockup lockup--dim"><img class="lockup__mark" src="assets/logo.png" alt="" width="256" height="256"><span class="lockup__word">Sujood</span></header>
+    <div class="stage">
+      <div class="bloom bloom--calm" aria-hidden="true"></div>
+      <div class="nameblock">
+        <p class="ar ar--mid" id="ready-ar">الفجر</p>
+        <p class="ask" id="ready-ask">Are you ready to pray Fajr?</p>
+      </div>
+    </div>
+    <footer class="actions">
+      <button class="btn btn--primary" id="ready-go" type="button">I'm ready</button>
+    </footer>
+  </section>
+
+  <!-- ══ S3 · Wudu check ══ -->
+  <section class="screen screen--dark" id="s-wudu" data-screen="wudu">
+    <header class="lockup lockup--dim"><img class="lockup__mark" src="assets/logo.png" alt="" width="256" height="256"><span class="lockup__word">Sujood</span></header>
+    <div class="stage">
+      <div class="bloom bloom--calm" aria-hidden="true"></div>
+      <div class="nameblock">
+        <p class="ar ar--mid" id="wudu-ar">الفجر</p>
+        <p class="ask">Do you have wudu?</p>
+      </div>
+    </div>
+    <footer class="actions">
+      <button class="btn btn--primary" id="wudu-yes" type="button">Yes, I have wudu</button>
+      <button class="btn btn--ghost" id="wudu-no" type="button">No, I need to make wudu</button>
+    </footer>
+  </section>
+
+  <!-- ══ S4 · Countdown ══ -->
+  <section class="screen screen--dark" id="s-count" data-screen="count">
+    <header class="lockup lockup--dim"><img class="lockup__mark" src="assets/logo.png" alt="" width="256" height="256"><span class="lockup__word">Sujood</span></header>
+    <div class="stage">
+      <div class="bloom bloom--calm" aria-hidden="true"></div>
+      <div class="nameblock">
+        <p class="ar ar--small" id="count-ar">الفجر</p>
+        <p class="eyebrow eyebrow--glow" id="count-label">Get on your mat</p>
+        <p class="clock" id="count-clock"></p>
+        <p class="note" id="count-note">You have 5 minutes. Take a photo of your prayer mat when you're ready.</p>
+      </div>
+    </div>
+    <footer class="actions">
+      <button class="btn btn--primary" id="count-go" type="button">Check in now</button>
+    </footer>
+  </section>
+
+  <!-- ══ S5 · Check-in ══ -->
+  <section class="screen screen--dark" id="s-capture" data-screen="capture">
+    <header class="lockup lockup--dim"><img class="lockup__mark" src="assets/logo.png" alt="" width="256" height="256"><span class="lockup__word">Sujood</span></header>
+    <div class="stage stage--capture">
+      <p class="eyebrow" id="cap-title">Prayer mat check-in</p>
+      <div class="finder" id="finder">
+        <video id="cap-video" playsinline muted autoplay></video>
+        <canvas id="cap-canvas" hidden></canvas>
+        <img id="cap-shot" alt="" hidden>
+        <svg class="finder__ring" viewBox="0 0 100 152" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 36 L0 139 Q0 152 13 152 L87 152 Q100 152 100 139 L100 36 Q100 27 92.1 22.7 L57.9 4.28 Q50 0 42.1 4.28 L7.9 22.7 Q0 27 0 36 Z"/>
+        </svg>
+        <p class="finder__caption" id="cap-caption">Frame your prayer mat</p>
+        <div class="finder__flash" id="cap-flash" aria-hidden="true"></div>
+      </div>
+      <p class="note note--tight" id="cap-note">Point the camera at your janamaz.</p>
+      <input type="file" accept="image/*" capture="environment" id="cap-file" hidden>
+    </div>
+    <footer class="actions">
+      <button class="btn btn--primary" id="cap-shutter" type="button">Take the photo</button>
+    </footer>
+  </section>
+
+  <!-- ══ S6 · Logged ══ -->
+  <section class="screen screen--dark screen--done" id="s-done" data-screen="done">
+    <header class="lockup lockup--dim"><img class="lockup__mark" src="assets/logo.png" alt="" width="256" height="256"><span class="lockup__word">Sujood</span></header>
+    <div class="stage">
+      <div class="bloom bloom--done" aria-hidden="true"></div>
+      <div class="nameblock">
+        <svg class="tick" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="tick__ring" cx="60" cy="60" r="52"/>
+          <path class="tick__path" d="M38 61 L53 76 L83 45"/>
+        </svg>
+        <p class="logged" id="done-msg">Fajr logged</p>
+        <p class="eyebrow eyebrow--glow">Alhamdulillah</p>
+      </div>
+    </div>
+    <footer class="actions"></footer>
+  </section>
+
+</main>
+
+<!-- ══ Hidden demo controls ══ -->
+<div class="panel" id="panel" hidden>
+  <div class="panel__sheet" role="dialog" aria-label="Demo controls">
+    <div class="panel__grip"></div>
+    <h2 class="panel__title">Demo controls</h2>
+
+    <p class="panel__label">Prayer</p>
+    <div class="chips" id="pick-prayer"></div>
+
+    <p class="panel__label">Flow</p>
+    <div class="chips" id="pick-flow">
+      <button class="chip is-on" data-flow="solo" type="button">Solo</button>
+      <button class="chip" data-flow="jamaat" type="button">Jamaat</button>
+    </div>
+
+    <p class="panel__label">Countdown length</p>
+    <div class="chips" id="pick-speed">
+      <button class="chip is-on" data-speed="real" type="button">Real (5:00 / 30:00)</button>
+      <button class="chip" data-speed="short" type="button">Short (0:15)</button>
+    </div>
+
+    <p class="panel__label">Ring the alarm</p>
+    <div class="chips" id="pick-delay">
+      <button class="chip chip--go" data-delay="0" type="button">Now</button>
+      <button class="chip chip--go" data-delay="5" type="button">in 5s</button>
+      <button class="chip chip--go" data-delay="10" type="button">in 10s</button>
+      <button class="chip chip--go" data-delay="30" type="button">in 30s</button>
+    </div>
+
+    <p class="panel__label">Jump to a screen</p>
+    <div class="chips" id="pick-jump">
+      <button class="chip" data-jump="ready" type="button">Ready</button>
+      <button class="chip" data-jump="wudu" type="button">Wudu</button>
+      <button class="chip" data-jump="count" type="button">Countdown</button>
+      <button class="chip" data-jump="capture" type="button">Check-in</button>
+      <button class="chip" data-jump="done" type="button">Logged</button>
+    </div>
+
+    <p class="panel__foot">Turn the ringer on — the silent switch mutes web audio.</p>
+    <div class="panel__row">
+      <button class="btn btn--ghost btn--sm" id="panel-home" type="button">Back to home</button>
+      <button class="btn btn--primary btn--sm" id="panel-close" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="curtain" id="curtain" hidden></div>
+<div class="armed" id="armed" hidden><span id="armed-text">Alarm in 5</span></div>
+
+<audio id="alarm" src="assets/alarm.mp3" loop preload="auto" playsinline></audio>
+
+<script src="app.js"></script>
+</body>
+</html>
